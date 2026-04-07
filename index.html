@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Présentation LangGraph</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <article class="container">
+        <header>
+            <h1>LangGraph : c'est quoi ?</h1>
+            <p>LangGraph repose sur un concept fondamental : représenter les applications LLM comme des graphes orientés où les nœuds correspondent à des étapes de traitement et les arêtes définissent les transitions entre ces étapes. Cette modélisation s'inspire directement de la théorie des graphes et offre une expressivité bien supérieure aux chaînes séquentielles traditionnelles.</p>
+        </header>
+
+        <section>
+            <h2>Pourquoi utiliser LangGraph ?</h2>
+            <p>LangGraph s'adresse aux développeurs désireux de dépasser les limites des chaînes séquentielles classiques en intelligence artificielle. Il offre :</p>
+            <ul>
+                <li>La possibilité de créer des agents fiables et contrôlables, incluant des étapes de modération ou de validation humaine.</li>
+                <li>Un écosystème modulaire et extensible, capable d'intégrer plusieurs outils, agents, modèles ou états dans un flux logique.</li>
+                <li>Un système persistant, permettant la continuité des conversations ou des tâches sur le long terme.</li>
+                <li>Une prise en charge du streaming token-par-token, ainsi qu'une transparence sur les étapes intermédiaires de raisonnement.</li>
+            </ul>
+            <p>Grâce à ses primitives bas niveau et à ses composants prêts à l'emploi, LangGraph permet de concilier flexibilité, puissance et simplicité.</p>
+        </section>
+
+        <section class="installation">
+            <h2>Installation</h2>
+            <p>Pour commencer avec LangGraph, vous devez installer les bibliothèques nécessaires. Voici la commande recommandée :</p>
+            <div class="image-wrapper">
+                <img src="image.png" alt="Commande pip install langgraph langchain">
+            </div>
+        </section>
+
+        <section>
+            <h2>Fonctionnalités clés pour la production</h2>
+            <p>Au-delà de la modélisation par graphe, LangGraph intègre des fonctionnalités essentielles pour déployer des agents IA en environnement de production. Ces capacités répondent aux exigences de robustesse, de traçabilité et de performance attendues dans des contextes professionnels.</p>
+            
+            <h3>Checkpointing et persistence</h3>
+            <p>Le checkpointing constitue l'une des fonctionnalités les plus puissantes de LangGraph. À chaque étape du graphe, l'état complet de l'exécution peut être sauvegardé dans un système de stockage persistant (SQLite, PostgreSQL, ou solutions custom). Cette persistence offre plusieurs avantages majeurs :</p>
+            <ul>
+                <li><strong>Reprise après interruption :</strong> si un agent est interrompu (timeout, erreur, redémarrage serveur), l'exécution peut reprendre exactement là où elle s'était arrêtée</li>
+                <li><strong>Conversations multi-sessions :</strong> un utilisateur peut reprendre une interaction plusieurs jours plus tard sans perdre le contexte</li>
+                <li><strong>Audit et debugging :</strong> l'historique complet des états permet d'analyser précisément le déroulement d'une exécution problématique</li>
+                <li><strong>Human-in-the-loop :</strong> l'exécution peut être mise en pause pour attendre une validation humaine avant de continuer</li>
+            </ul>
+
+            <h3>Streaming et temps réel</h3>
+            <p>Pour les applications interactives, LangGraph propose des capacités de streaming avancées. Plutôt que d'attendre la fin complète de l'exécution, les résultats intermédiaires peuvent être transmis au fur et à mesure, améliorant significativement l'expérience utilisateur. Le streaming peut opérer à</p>
+            
+            <h3>Déploiement et intégration en production</h3>
+            <p>Le passage en production d'applications LangGraph nécessite une attention particulière à plusieurs aspects techniques et opérationnels. LangChain propose LangGraph Platform, une solution cloud qui simplifie considérablement le déploiement, mais le framework peut également être déployé de manière autonome.</p>
+            <p>Pour un déploiement self-hosted, LangGraph s'intègre facilement dans des architectures web classiques via FastAPI ou Flask. Le graphe compilé expose des méthodes d'invocation synchrones et asynchrones, compatibles avec les patterns de développement backend modernes :</p>
+            <ul>
+                <li><strong>API REST :</strong> exposition des endpoints pour déclencher des exécutions et récupérer les résultats</li>
+                <li><strong>WebSocket :</strong> communication bidirectionnelle pour le streaming en temps réel</li>
+                <li><strong>Background workers :</strong> exécution asynchrone des tâches longues avec notification de complétion</li>
+            </ul>
+            <p>La gestion de la scalabilité horizontale est facilitée par la nature stateless des nœuds du graphe. L'état étant persisté via le checkpointer, différentes instances peuvent traiter les requêtes de manière interchangeable. Cette architecture permet de dimensionner l'infrastructure en fonction de la charge.</p>
+        </section>
+
+        <footer>
+            <h2>Conclusion</h2>
+            <p>LangGraph représente une évolution majeure dans l'outillage disponible pour construire des applications d'IA agentique. En introduisant une modélisation par graphe avec état partagé, cycles et branchements conditionnels, le framework offre l'expressivité nécessaire pour implémenter des agents sophistiqués qui dépassent les limitations des chaînes linéaires traditionnelles.</p>
+            <p>Les fonctionnalités orientées production, notamment le checkpointing, le streaming et la gestion robuste des erreurs, font de LangGraph un choix pertinent pour les équipes qui ambitionnent de déployer des agents IA dans des environnements exigeants. La capacité à construire des architectures multi-agents modulaires, où superviseurs et workers collaborent de manière structurée, ouvre la voie à des systèmes d'une complexité jusqu'alors difficile à maîtriser.</p>
+        </footer>
+    </article>
+</body>
+</html>
